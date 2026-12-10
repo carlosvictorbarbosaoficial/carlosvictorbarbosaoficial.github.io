@@ -1,0 +1,45 @@
+name: Adicionar arquivos do site
+on:
+  push:
+    paths:
+      - .github/workflows/adicionar-arquivos.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Transferir e verificar arquivos
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 3 -o original.tmp https://sfugzjnx2nlxrakbmzf7ca4llu.content.toqi.life/v/4/
+          echo '50524b90cc610961ae49bcaf11688f46eecf080b7555194e2258b727aa79c874  original.tmp' | sha256sum -c -
+          python3 -c 'from pathlib import Path; s=Path('"'"'original.tmp'"'"').read_text(); s=s.replace('"'"'HydratarPanda | Um cuidado de cada vez'"'"','"'"'HydratarPanda | Carlos Victor Barbosa de Oliveira'"'"').replace('"'"'Conheça o HydratarPanda, um jeito acolhedor de acompanhar a hidratação.'"'"','"'"'Conheça o HydratarPanda, aplicativo de hidratação e exercícios criado por Carlos Victor Barbosa de Oliveira.'"'"').replace('"'"'Prazer, eu sou Carlos Victor.'"'"','"'"'Prazer, eu sou Carlos Victor Barbosa de Oliveira.'"'"'); Path('"'"'index.html'"'"').write_text(s)'
+          curl -fLsS --retry 3 -o site-treino-asset-1.png https://sfugzjnx2nlxrakbmzf7ca4llu.content.toqi.life/v/4/site-treino-asset-1.png
+          echo '9390c78507fa91e1b5b345ab65eb7bd9b0aa6c72e7376adb50d080ef844e0d0a  site-treino-asset-1.png' | sha256sum -c -
+          curl -fLsS --retry 3 -o site-treino-asset-10.png https://sfugzjnx2nlxrakbmzf7ca4llu.content.toqi.life/v/4/site-treino-asset-10.png
+          echo '81e2f227b6c22d4dc3023d3438b4a3e620164d73089f778be2f3b1cbc803b679  site-treino-asset-10.png' | sha256sum -c -
+          curl -fLsS --retry 3 -o site-treino-asset-2.gif https://sfugzjnx2nlxrakbmzf7ca4llu.content.toqi.life/v/4/site-treino-asset-2.gif
+          echo 'eed83d8db5e779fb21358131e1d859f71f3480da0e62e950b8d5d1ffdebbbd0a  site-treino-asset-2.gif' | sha256sum -c -
+          curl -fLsS --retry 3 -o site-treino-asset-3.gif https://sfugzjnx2nlxrakbmzf7ca4llu.content.toqi.life/v/4/site-treino-asset-3.gif
+          echo 'd7323af06f4b4087aecc75d95cb426669067c576ae88da5b6b2548b335ee4728  site-treino-asset-3.gif' | sha256sum -c -
+          curl -fLsS --retry 3 -o site-treino-asset-4.gif https://sfugzjnx2nlxrakbmzf7ca4llu.content.toqi.life/v/4/site-treino-asset-4.gif
+          echo 'bebc35ec5fc274374522361fe7467a5c90a68c395cb8fa4e4d88c4666c531f75  site-treino-asset-4.gif' | sha256sum -c -
+          curl -fLsS --retry 3 -o site-treino-asset-5.gif https://sfugzjnx2nlxrakbmzf7ca4llu.content.toqi.life/v/4/site-treino-asset-5.gif
+          echo '59715c8203ac40b86a5ed778ecd2b22a85dc6d160d5946a3f6a235c67dc21ff3  site-treino-asset-5.gif' | sha256sum -c -
+          curl -fLsS --retry 3 -o site-treino-asset-6.gif https://sfugzjnx2nlxrakbmzf7ca4llu.content.toqi.life/v/4/site-treino-asset-6.gif
+          echo '06cacc16631d5c40217b815b0f854b00abde0e986e5240d2dd6c5fd7d7ed90a2  site-treino-asset-6.gif' | sha256sum -c -
+          curl -fLsS --retry 3 -o site-treino-asset-7.webp https://sfugzjnx2nlxrakbmzf7ca4llu.content.toqi.life/v/4/site-treino-asset-7.webp
+          echo 'e780adcb52feb3d36facec734d90801f7491485d57d597133a5532da2547e305  site-treino-asset-7.webp' | sha256sum -c -
+          curl -fLsS --retry 3 -o site-treino-asset-8.gif https://sfugzjnx2nlxrakbmzf7ca4llu.content.toqi.life/v/4/site-treino-asset-8.gif
+          echo 'dc220099b6bff57be491fe0119e0a9e907fb3e3fc8b10d411ec2c0fdd3291e80  site-treino-asset-8.gif' | sha256sum -c -
+          curl -fLsS --retry 3 -o site-treino-asset-9.gif https://sfugzjnx2nlxrakbmzf7ca4llu.content.toqi.life/v/4/site-treino-asset-9.gif
+          echo '8cae34aca2c52dc5e77313d1fbc6745d54582339845b6df5803a1abb8382e155  site-treino-asset-9.gif' | sha256sum -c -
+          rm original.tmp
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html site-treino-asset-*
+          if ! git diff --cached --quiet; then git commit -m "Adicionar site HydratarPanda e imagens"; git push; fi
